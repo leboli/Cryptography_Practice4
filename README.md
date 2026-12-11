@@ -2,7 +2,7 @@
 
 20357 Cryptography · Universidad CEU San Pablo · 2026/27
 
-**Pair:** Lucía Eboli Courreges
+**Author:** Lucía Eboli Courreges (individual submission)
 
 **Repository:** https://github.com/leboli/Cryptography_Practice4
 
@@ -31,7 +31,7 @@ Files: `basics.py` (egcd, modinv, xor_bytes from Practice 1), `rsa.py`, `dh.py`,
 Miller–Rabin with 40 rounds (bases from `secrets`). All the check values match:
 561 → False, 2^67−1 → False, 2^89−1 → True, 2^127−1 → True. The tests also compare it
 with a sieve for every number below 10 000 and run it on seven Carmichael numbers.
-`d` is computed with our own `modinv` (built on `egcd`), never with `pow(e, -1, m)`.
+`d` is computed with my own `modinv` (built on `egcd`), never with `pow(e, -1, m)`.
 
 Key-generation time, average of 5 runs (Python 3.14, Windows 11 laptop):
 
@@ -80,7 +80,7 @@ value (at most two guesses), and can read and change all the traffic. The values
 p give secret 0, which is even worse.
 
 A 256-bit safe prime with g = 2 takes between 0.2 and 0.8 s to generate (it is random:
-we need q and 2q+1 to be prime at the same time). 256 bits is not enough because the
+it needs q and 2q+1 to be prime at the same time). 256 bits is not enough because the
 discrete logarithm modulo a 256-bit prime can be computed with the number field sieve
 on ordinary hardware; current recommendations are at least 2048 bits (or elliptic curves).
 
@@ -104,7 +104,7 @@ The fix: Bob has an RSA key pair from Part A and sends B together with
 sign(priv_bob, H(B)), H = SHA-256 reduced mod n. Alice checks it with Bob's public key.
 Without Mallory the signature is valid and the exchange is accepted. With Mallory, her
 value M comes with a signature made with her own key (she does not have Bob's), so
-verification with Bob's public key fails and Alice aborts. We also try the other thing
+verification with Bob's public key fails and Alice aborts. I also try the other thing
 Mallory can do: forward Bob's genuine signature next to her own value M. It fails too,
 because that signature is on H(B), not on H(M):
 

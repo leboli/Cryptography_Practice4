@@ -36,7 +36,7 @@ def tgs_exchange(kdc, tgt, session_key, cname, service) -> tuple[bytes, bytes]:
 
 def verify_ap_rep(service_session_key: bytes, ap_rep: bytes, t_sent: float) -> bool:
     """Mutual authentication: True only if the service proved it holds the key,
-    that is, it could decrypt our authenticator and echo back our timestamp."""
+    that is, it could decrypt the client's authenticator and echo back its timestamp."""
     try:
         reply = unpack(dec(service_session_key, ap_rep))
     except InvalidTag:

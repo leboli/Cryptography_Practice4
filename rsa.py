@@ -49,7 +49,7 @@ def random_prime(bits: int) -> int:
 
 def keypair_from_primes(p: int, q: int, e: int = 65537) -> tuple[tuple, tuple, int]:
     """Builds the key from two given primes. Returns ((n, e), (n, d), phi).
-    d comes from our own modinv. Raises ValueError if e is not invertible mod phi."""
+    d comes from my own modinv. Raises ValueError if e is not invertible mod phi."""
     n = p * q
     phi = (p - 1) * (q - 1)
     d = modinv(e, phi)
@@ -57,7 +57,7 @@ def keypair_from_primes(p: int, q: int, e: int = 65537) -> tuple[tuple, tuple, i
 
 
 def generate_keypair(bits: int = 2048, e: int = 65537) -> tuple[tuple, tuple]:
-    """Returns ((n, e), (n, d)). d comes from our own modinv.
+    """Returns ((n, e), (n, d)). d comes from my own modinv.
     Retries until n has exactly `bits` bits and e is invertible mod phi(n)."""
     while True:
         p = random_prime(bits // 2)
